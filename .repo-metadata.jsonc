@@ -1,0 +1,35 @@
+// vim:set expandtab shiftwidth=4 filetype=jsonc:
+// SPDX-License-Identifier: GPL-3.0-only
+
+//
+//
+// ~chewygumxx/chatgpt-json2md.git
+// ::: :/.repo-metadata.jsonc
+//
+//
+
+{
+    "$schema": "https://raw.githubusercontent.com/chewygumxx/sync-repo-metadata/refs/tags/v2/schema.json",
+    "name": "chatgpt-json2md",
+    "owner": "chewygumxx",
+    "slug": "chewygumxx/chatgpt-json2md",
+    "default_branch": "main",
+    "description": "Transpilation of ChatGPT response payload to markdown",
+    "category": "repository",
+    "topics": [
+        "chatgpt",
+        "chatgpt-markdown",
+        "chatgpt-export",
+        "markdown",
+        "md",
+        "notes",
+        "archive",
+        "export"
+    ],
+    "license": {
+        "filepath": "./LICENSE",
+        "spdx_id": "GPL-3.0-only",
+        "full_name": "GNU General Public License v3.0 only",
+        "url": "https://spdx.org/licenses/GPL-3.0-only"
+    }
+}
