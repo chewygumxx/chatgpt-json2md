@@ -1,5 +1,5 @@
 {
     "import": ["@chewygumxx/cspell-config"],
-    "words": ["attw", "remarkrc"],
+    "words": ["attw", "filecite", "remarkrc", "stringifier"],
     "ignorePaths": ["transcripts/**"]
 }

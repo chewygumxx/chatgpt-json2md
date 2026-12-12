@@ -26,6 +26,9 @@
         }
     },
     "types": "./dist/index.d.ts",
+    "bin": {
+        "chatgpt-json2md": "./dist/cli.js"
+    },
     "files": [
         "dist"
     ],
@@ -38,6 +41,14 @@
         "commitizen": {
             "path": "./node_modules/cz-git"
         }
+    },
+    "dependencies": {
+        "remark-frontmatter": "^5.0.0",
+        "remark-gfm": "^4.0.1",
+        "remark-parse": "^11.0.0",
+        "remark-stringify": "^11.0.0",
+        "unified": "^11.0.5",
+        "yaml": "^2.9.1"
     },
     "devDependencies": {
         "@arethetypeswrong/cli": "^0.18.5",
@@ -60,6 +71,7 @@
         "@chewygumxx/yamllint-config": "^1.0.1",
         "@commitlint/cli": "^21.2.4",
         "@types/bun": "^1.4.5",
+        "@types/mdast": "^4.0.4",
         "commitizen": "^4.3.2",
         "cspell": "^10.5.2",
         "cz-git": "^1.14.1",
@@ -76,7 +88,8 @@
         "typescript": "^7.0.2"
     },
     "engines": {
-        "bun": ">=1.4"
+        "bun": ">=1.4",
+        "node": ">=22.4"
     },
     "publishConfig": {
         "access": "public",
