@@ -45,6 +45,10 @@ jobs:
             # `bun run check` lints YAML by the same configurations, so
             # lint-format need not.
             yaml: false
+            # The `check` job runs hk-config's lint steps, which exclude
+            # transcripts/ where this repository needs them to, so
+            # lint-format runs only what hk-config has no step for.
+            check-lints: true
         secrets:
             metadata-private-key: ${{ secrets.METADATA_APP_PRIVATE_KEY }}
 
