@@ -38,6 +38,10 @@ hooks {
                         rm package.tgz
                     """
             }
+            // The captured ChatGPT payloads are kept byte for byte as the
+            // source record: unformatted, oversized, em dashes and all.
+            ["biome"] { exclude = "transcripts" }
+            ["emdash"] { exclude = "transcripts" }
         }
     }
     ["fix"] {
