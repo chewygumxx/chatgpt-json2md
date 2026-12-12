@@ -42,6 +42,17 @@ hooks {
             // source record: unformatted, oversized, em dashes and all.
             ["biome"] { exclude = "transcripts" }
             ["emdash"] { exclude = "transcripts" }
+            // The converted transcripts quote their messages and cited
+            // titles verbatim, so remark lints them with the preset but for
+            // the em dash and line length rules; markdownlint's MD013, which
+            // passes a line whose overflow cannot be wrapped, still checks
+            // the wrapping.
+            ["remark"] { exclude = "transcripts" }
+            ["remark_transcripts"] = (cgxx.remark) {
+                glob = "transcripts/**/*.md"
+                check = "bun run remark --rc-path .config/remarkrc.transcripts.json --frail --quiet --no-stdout {{files}}"
+                cache_inputs = List("transcripts/**/*.md", ".config/remarkrc.transcripts.json", "node_modules/@chewygumxx/remark-preset/**")
+            }
         }
     }
     ["fix"] {

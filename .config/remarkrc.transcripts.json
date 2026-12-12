@@ -1,0 +1,7 @@
+{
+    "plugins": [
+        "@chewygumxx/remark-preset",
+        ["remark-lint-maximum-line-length", false],
+        ["../node_modules/@chewygumxx/remark-preset/no-em-dash.js", false]
+    ]
+}

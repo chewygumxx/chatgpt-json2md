@@ -39,6 +39,6 @@
         "config": [".config/prettierrc.json"]
     },
     "remark": {
-        "config": [".config/remarkrc.json"]
+        "config": [".config/remarkrc.json", ".config/remarkrc.transcripts.json"]
     }
 }

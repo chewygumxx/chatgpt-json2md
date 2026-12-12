@@ -68,6 +68,7 @@
         "prettier": "^3.10.1",
         "publint": "^0.3.25",
         "remark-cli": "^12.0.1",
+        "remark-lint-maximum-line-length": "^4.1.1",
         "secretlint": "^13.0.7",
         "skills": "^1.9.0",
         "sort-package-json": "^4.1.0",
