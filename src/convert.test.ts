@@ -175,7 +175,10 @@ describe("convert", () => {
             });
 
             test("wraps without changing what the Markdown means", () => {
-                const unwrapped = convert(pages, { wrap: false });
+                const unwrapped = convert(pages, {
+                    wrap: false,
+                    generator: generator(transcript),
+                });
                 expect(semantics(transcript)).toEqual(semantics(unwrapped));
             });
 
