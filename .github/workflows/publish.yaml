@@ -8,15 +8,16 @@
 #
 #
 
-# Stages the package for a `v<version>` tag, e.g. `v1.0.0`, if package.json
-# has that version. A staged version is not installable until it is approved
-# on npmjs.com with the maintainer's 2FA, so this workflow alone can never
-# release it.
+# Publishes the package for a `v<version>` tag, e.g. `v1.0.0`, if package.json
+# has that version, with a provenance attestation of this workflow run.
 #
 # Authentication is npm trusted publishing: npm exchanges this job's OIDC
 # token for a short-lived credential, so no NPM_TOKEN secret exists. The
-# package's npm Settings > Trusted Publisher must name this repository and
-# workflow with the stage publish permission.
+# package's trusted publisher names this repository and workflow with the
+# publish permission:
+#
+#   npm trust github @chewygumxx/chatgpt-json2md \
+#       --repo chewygumxx/chatgpt-json2md --file publish.yaml --allow-publish
 
 name: Publish
 
@@ -63,7 +64,7 @@ jobs:
                   actual=$(bun -p "require('./package.json').version")
                   test "v$actual" = "$TAG" || { echo "::error::package.json is $actual, tag says $TAG"; exit 1; }
 
-            # npm, from Node, only here: Bun cannot stage a publish or
-            # publish by trusted publishing. Its prepack builds with Bun.
+            # npm, from Node, only here: Bun cannot publish by trusted
+            # publishing. Its prepack builds with Bun.
             - name: Publish
-              run: mise exec node@24 -- npm stage publish
+              run: mise exec node@24 -- npm publish
