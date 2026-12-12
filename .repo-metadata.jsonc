@@ -13,8 +13,9 @@
     "name": "chatgpt-json2md",
     "owner": "chewygumxx",
     "slug": "chewygumxx/chatgpt-json2md",
-    "default_branch": "main",
     "description": "Transpilation of ChatGPT response payload to markdown",
+    "default_branch": "main",
+    "visibility": "private",
     "category": "repository",
     "topics": [
         "chatgpt",
