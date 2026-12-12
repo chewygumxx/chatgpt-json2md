@@ -152,12 +152,18 @@ runs commitlint.
 
 To release, bump `version` in `package.json`, commit, and push a matching
 `v*` tag. `.github/workflows/publish.yaml` runs the check, compares the tag
-with `version`, then stages the version with `npm stage publish`, run with
-Node fetched for that step: Bun cannot stage a publish. Approve it on
-npmjs.com to publish it.
+with `version`, then publishes it with `npm publish`, run with Node fetched
+for that step, as Bun cannot publish by trusted publishing. npm attests the
+provenance of each version it publishes so.
 
-Before the first release, add a Trusted Publisher in the package's npm
-settings that names this repository and the `publish.yaml` workflow with the
-stage publish permission. No `NPM_TOKEN` secret exists or is needed.
+The package's trusted publisher, which `npm trust` sets with an account that
+has 2FA, names this repository and the `publish.yaml` workflow with the
+publish permission. No `NPM_TOKEN` secret exists or is needed.
+
+```sh
+npm trust github @chewygumxx/chatgpt-json2md \
+    --repo chewygumxx/chatgpt-json2md --file publish.yaml --allow-publish
+npm trust list @chewygumxx/chatgpt-json2md
+```
 
 <!-- vim:set expandtab shiftwidth=2 filetype=markdown foldlevel=3: -->
