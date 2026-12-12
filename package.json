@@ -1,6 +1,6 @@
 {
     "name": "@chewygumxx/chatgpt-json2md",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Transpilation of ChatGPT response payload to markdown",
     "keywords": [
         "chatgpt",
