@@ -27,7 +27,7 @@
     },
     "types": "./dist/index.d.ts",
     "bin": {
-        "chatgpt-json2md": "./dist/cli.js"
+        "chatgpt-json2md": "dist/cli.js"
     },
     "files": [
         "dist"
