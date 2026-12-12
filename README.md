@@ -1,6 +1,6 @@
 ---
 ctime: 2026-11-29
-mtime: 2026-11-29
+mtime: 2026-12-12
 spdx: GPL-3.0-only
 title: "chatgpt-json2md"
 description: "Transpilation of ChatGPT response payload to markdown"
@@ -25,6 +25,83 @@ tags:
 # chatgpt-json2md
 
 Transpilation of ChatGPT response payload to markdown
+
+## Usage
+
+The ChatGPT web app loads a conversation from
+`GET /backend-api/conversations/{id}?num_turns=10&include_has_versions=true`,
+and its earlier messages, a page at a time, from
+`GET /backend-api/conversations/{id}/messages?before={start_cursor}&…`. Save
+each response from the browser's network monitor, then convert them:
+
+```sh
+bunx @chewygumxx/chatgpt-json2md page_0.chatgpt.json page_1.chatgpt.json > conversation.md
+npx @chewygumxx/chatgpt-json2md -o conversation.md page_*.chatgpt.json
+jq . page.chatgpt.json | bunx @chewygumxx/chatgpt-json2md > conversation.md
+```
+
+The pages may be given in any order, and may overlap: each message is kept
+once, its most recently updated copy. With no file, or `-`, standard input is
+read. Nothing is downloaded.
+
+| Option                  | Effect                                                 |
+| ----------------------- | ------------------------------------------------------ |
+| `-o`, `--output <file>` | Writes the transcript to `<file>`                      |
+| `-s`, `--source <name>` | Reads replies from `parts`, the default, or `fallback` |
+| `--no-wrap`             | Leaves prose unwrapped                                 |
+| `-q`, `--quiet`         | Leaves out the warnings on standard error              |
+
+The package also exports `convert(inputs, options)`, which returns the
+transcript as a string.
+
+## Transcripts
+
+A transcript is GitHub Flavored Markdown in the house style of
+`@chewygumxx/remark-preset` and `@chewygumxx/markdownlint-cli2-config`,
+holding its provenance and its citations itself:
+
+- YAML front matter records the conversation's title, times and identifier,
+  the models and reasoning effort that replied, every captured page with its
+  SHA-256 digest and cursors, and the generator. It holds no time of
+  conversion, so converting the same pages again gives the same file.
+- `## User 1`, `## Assistant 1` and so on number each exchange. An HTML
+  comment under each heading records the message's identifier, its creation
+  time in RFC 3339 UTC, and a reply's model and reasoning effort; another
+  holds each preamble the assistant posted before replying.
+- Web citations become numbered reference links, such as
+  `([github.com][1])`, listed under `## References` at the end. File and
+  memory citations are dropped. Tool calls, their output, thoughts and
+  reasoning summaries are left out.
+
+Only how the Markdown is written changes, never what it says. Prose is wrapped
+at 80 columns; a message's headings move below its `##` heading, without
+skipping a level or ending in punctuation; a paragraph of bold text alone
+becomes a heading; code without a language is marked `text`; tabs in prose
+become spaces; and adjacent block quotes are separated by an empty comment.
+Words are kept verbatim, so a cited title's em dash or a message's unbreakable
+long word may still fail the house lint; this repository's own transcripts are
+linted without those two rules.
+
+### Text sources
+
+A reply's text is held twice, and `--source` chooses which is read:
+
+- `parts`, the default, reads `content.parts`: the Markdown the model wrote,
+  with the interface's components as JSX-like tags, such as
+  `<Cite ref="turn0search1"/>`, `<CodeBlock language="mermaid">`,
+  `<WritingBlock>` and the `<escape>` around a code block.
+- `fallback` reads `metadata.model_dil_v2.fallbackMarkdown`, the Markdown the
+  interface derives from it, with citations and links as markers in the
+  Unicode private use area, documents as `:::writing` directives, and
+  punctuation escaped.
+
+Converted from the samples in [`transcripts/`](transcripts), both give the
+same messages, links and citations, as the tests check. `fallback` loses
+two things `parts` keeps: the alignment of table columns, and every code block
+wrapped in `<escape>`, which it escapes into a paragraph of literal backticks
+that flattens the block's indentation. `parts` is the default for that;
+`fallback` remains as a contingency, and a reply with no text in the chosen
+source is read from the other, its comment naming the source used.
 
 ## CI
 
