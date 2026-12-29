@@ -35,8 +35,11 @@ pre-commit hook runs `mise run check --staged`, and the commit-msg hook runs
 commitlint. Fix what they report; never skip them.
 
 CI checks every file: every push to `main` and every pull request runs
-`mise run check --all`. It is not a step to run before pushing: push, watch
-the run with `gh run watch`, and fix what it reports in a further commit.
+`mise run check --all`, and the standard workflow's `lint-format`, which
+lints any Zsh with shuck at `chewygumxx/.github`'s own pin. No local task
+runs that job: its log shows what it found. Neither is a step to run before
+pushing: push, watch the run with `gh run watch`, and fix what it reports
+in a further commit.
 Locally, run only the narrowest task that covers the work at hand, to iterate
 on a change or reproduce a failure: `mise run test`, or
 `mise run lint --all --step <name>` for one step. To change what CI does,
