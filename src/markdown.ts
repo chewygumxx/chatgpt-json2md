@@ -122,9 +122,12 @@ interface Annotation {
  */
 function annotations(html: string, depth: number): RootContent[] | undefined {
     const json = ANNOTATIONS.exec(html.trim())?.[1];
+    if (json === undefined) {
+        return undefined;
+    }
     let value: unknown;
     try {
-        value = JSON.parse(json ?? "");
+        value = JSON.parse(json);
     } catch {
         return undefined;
     }
