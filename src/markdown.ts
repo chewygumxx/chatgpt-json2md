@@ -207,12 +207,14 @@ function emphasisToHeadings(root: Root): void {
         ) {
             return node;
         }
-        const words = only.children
-            .map((child) => ("value" in child ? child.value : ""))
-            .join("");
+        // MD036 checks only emphasis of plain text: a link, code or nested
+        // emphasis, such as a bold link to a file, is no heading.
+        const [words] = only.children;
         if (
-            words.includes("\n") ||
-            /[.,;:!?。，；：！？]$/.test(words.trim())
+            only.children.length !== 1 ||
+            words?.type !== "text" ||
+            words.value.includes("\n") ||
+            /[.,;:!?。，；：！？]$/.test(words.value.trim())
         ) {
             return node;
         }

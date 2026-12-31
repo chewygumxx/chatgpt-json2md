@@ -35,6 +35,11 @@ describe("adaptMessage", () => {
         );
     });
 
+    test("leaves bold text with a link or code a paragraph", () => {
+        const text = "**[a.mjs](sandbox:/mnt/data/a.mjs)**\n\n**Run `a`**\n";
+        expect(adapt(text)).toBe(text);
+    });
+
     test("inlines the message's own reference links", () => {
         expect(adapt("See [this][1].\n\n[1]: https://example.com")).toBe(
             "See [this](https://example.com).\n",
