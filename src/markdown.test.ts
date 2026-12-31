@@ -40,6 +40,34 @@ describe("adaptMessage", () => {
         expect(adapt(text)).toBe(text);
     });
 
+    test("expands response annotations into quotes and notes", () => {
+        const json = JSON.stringify([
+            {
+                id: "n1",
+                text: "2. First passage\nits next line",
+                source: { messageId: "m1", startOffset: 4, endOffset: 30 },
+            },
+            { id: "n2", text: "Second", annotation: "> Mine\n\nA `note`" },
+        ]);
+        const text =
+            "# Response annotations:\n\n<response-annotations>\n" +
+            `${json}\n</response-annotations>\n\n## My request:\nWhy?`;
+        expect(adapt(text)).toBe(
+            "### Response annotations\n\n#### Annotation 1\n\n" +
+                "<!--\nannotation: n1\nmessage: m1\noffsets: 4-30\n-->\n\n" +
+                "> 2\\. First passage\n>\n> its next line\n\n" +
+                "#### Annotation 2\n\n<!--\nannotation: n2\n-->\n\n" +
+                "> Second\n\n<!-- -->\n\n> Mine\n\nA `note`\n\n" +
+                "#### My request\n\nWhy?\n",
+        );
+    });
+
+    test("leaves response annotations that are not JSON as they are", () => {
+        const text =
+            "<response-annotations>\nnot JSON\n</response-annotations>\n";
+        expect(adapt(text)).toBe(text);
+    });
+
     test("inlines the message's own reference links", () => {
         expect(adapt("See [this][1].\n\n[1]: https://example.com")).toBe(
             "See [this](https://example.com).\n",

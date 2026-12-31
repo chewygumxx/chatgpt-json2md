@@ -98,10 +98,97 @@ function* walk(node: Nodes): Generator<Nodes> {
     }
 }
 
+const ANNOTATIONS =
+    /^<response-annotations>\s*([\s\S]*?)\s*<\/response-annotations>$/;
+
+/** One passage of a reply that the user annotated, as the interface sends. */
+interface Annotation {
+    id?: unknown;
+    text?: unknown;
+    annotation?: unknown;
+    source?: {
+        messageId?: unknown;
+        startOffset?: unknown;
+        endOffset?: unknown;
+    };
+}
+
+/**
+ * The nodes for a `<response-annotations>` block, which the interface puts
+ * in a prompt for the passages of its replies that the user highlighted,
+ * as JSON: under a heading one level below `depth`, each passage becomes a
+ * block quote, after a comment naming it and the message it quotes, and the
+ * user's note on it, Markdown, follows. `undefined` if `html` is not one.
+ */
+function annotations(html: string, depth: number): RootContent[] | undefined {
+    const json = ANNOTATIONS.exec(html.trim())?.[1];
+    let value: unknown;
+    try {
+        value = JSON.parse(json ?? "");
+    } catch {
+        return undefined;
+    }
+    if (!Array.isArray(value)) {
+        return undefined;
+    }
+    const passages = (value as (Annotation | null)[]).filter(
+        (annotation) => typeof annotation?.text === "string",
+    ) as (Annotation & { text: string })[];
+    return passages.flatMap(({ id, text, annotation, source }, index) => {
+        const lines: string[] = [];
+        if (typeof id === "string") {
+            lines.push(`annotation: ${id}`);
+        }
+        if (typeof source?.messageId === "string") {
+            lines.push(`message: ${source.messageId}`);
+        }
+        const { startOffset: start, endOffset: end } = source ?? {};
+        if (typeof start === "number" && typeof end === "number") {
+            lines.push(`offsets: ${start}-${end}`);
+        }
+        const quote: RootContent = {
+            type: "blockquote",
+            children: text
+                .split(/\n+/)
+                .map((line) => line.trim())
+                .filter(Boolean)
+                .map((line) => ({
+                    type: "paragraph",
+                    children: [{ type: "text", value: line }],
+                })),
+        };
+        const note =
+            typeof annotation === "string" ? parse(annotation).children : [];
+        return [
+            heading(
+                Math.min(6, depth + 1) as Heading["depth"],
+                `Annotation ${index + 1}`,
+            ),
+            ...(lines.length > 0 ? [comment(lines)] : []),
+            quote,
+            ...note,
+        ];
+    });
+}
+
+/** Expands each top-level `<response-annotations>` block of `root`. */
+function expandAnnotations(root: Root): void {
+    let depth = 2;
+    root.children = root.children.flatMap((node) => {
+        if (node.type === "heading") {
+            depth = node.depth;
+        }
+        return node.type === "html"
+            ? (annotations(node.value, depth) ?? [node])
+            : [node];
+    });
+}
+
 /**
  * Adapts the Markdown of one message for its place in a transcript under a
  * level 2 heading:
  *
+ * - a prompt's response annotations become block quotes and notes;
  * - its headings descend to level 3 and below, never skipping a level;
  * - its own reference links become inline links, so that its definitions
  *   cannot meet another message's or the citations';
@@ -110,6 +197,7 @@ function* walk(node: Nodes): Generator<Nodes> {
  */
 export function adaptMessage(markdown: string): RootContent[] {
     const root = parse(markdown);
+    expandAnnotations(root);
     const definitions = new Map<string, Definition>();
     for (const node of walk(root)) {
         if (node.type === "definition") {
