@@ -1,6 +1,6 @@
 ---
 ctime: 2026-11-29
-mtime: 2026-12-12
+mtime: 2027-01-01
 spdx: GPL-3.0-only
 title: "chatgpt-json2md"
 description: "Transpilation of ChatGPT response payload to markdown"
@@ -113,7 +113,9 @@ two things `parts` keeps: the alignment of table columns, and every code block
 wrapped in `<escape>`, which it escapes into a paragraph of literal backticks
 that flattens the block's indentation. `parts` is the default for that;
 `fallback` remains as a contingency, and a reply with no text in the chosen
-source is read from the other, its comment naming the source used.
+source is read from the other, its comment naming the source used. Captures
+from late December 2026 hold no `fallbackMarkdown` at all, leaving `parts`
+the only source.
 
 ## CI
 
