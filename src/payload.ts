@@ -43,6 +43,8 @@ export interface MessageMetadata {
     is_thinking_preamble_message?: boolean | null;
     model_dil_v2?: { fallbackMarkdown?: string | null } | null;
     attachments?: { name?: string; mime_type?: string }[] | null;
+    branching_from_conversation_id?: string | null;
+    branching_from_conversation_title?: string | null;
 }
 
 export interface Message {

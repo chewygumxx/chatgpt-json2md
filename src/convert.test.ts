@@ -233,6 +233,32 @@ describe("convert", () => {
         expect(markdown).not.toContain("message: u\nstatus:");
     });
 
+    test("records the conversation a branch branched from", () => {
+        const page = {
+            conversation_id: "b",
+            messages: [
+                message("u", "user"),
+                message("a", "assistant", {
+                    metadata: {
+                        branching_from_conversation_id: "c",
+                        branching_from_conversation_title: "Origin",
+                    },
+                }),
+                message("v", "user"),
+            ],
+        };
+        const markdown = convert([
+            { name: "p.json", data: JSON.stringify(page) },
+        ]);
+        expect(markdown).toContain(
+            "    branched_from:\n" +
+                "      id: c\n" +
+                "      url: https://chatgpt.com/c/c\n" +
+                "      title: Origin\n" +
+                "      message: a\n",
+        );
+    });
+
     test("pages that overlap make one conversation", () => {
         const name = (page: string) => join(TRANSCRIPTS, page);
         const read = (page: string): Input => ({

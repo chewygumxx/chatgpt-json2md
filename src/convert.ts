@@ -190,6 +190,12 @@ export function convert(
             0,
             ...messages.map((m) => m.update_time ?? m.create_time ?? 0),
         );
+    // A branch copies the messages of the conversation it branched from,
+    // the last of them naming that conversation.
+    const branchPoint = messages.findLast(
+        (message) => message.metadata?.branching_from_conversation_id,
+    );
+    const branchedFrom = branchPoint?.metadata?.branching_from_conversation_id;
     const title =
         latest("title") ??
         (conversationId
@@ -334,6 +340,16 @@ export function convert(
                 created: timestamp(created),
                 updated: timestamp(updated),
                 default_model: latest("default_model_slug"),
+                branched_from:
+                    branchPoint && branchedFrom
+                        ? compact({
+                              id: branchedFrom,
+                              url: `https://chatgpt.com/c/${branchedFrom}`,
+                              title: branchPoint.metadata
+                                  ?.branching_from_conversation_title,
+                              message: branchPoint.id,
+                          })
+                        : null,
             }),
             models: [...models.values()],
             capture: {
