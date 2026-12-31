@@ -61,13 +61,21 @@ A transcript is GitHub Flavored Markdown in the house style of
 holding its provenance and its citations itself:
 
 - YAML front matter records the conversation's title, times and identifier,
-  the models and reasoning effort that replied, every captured page with its
-  SHA-256 digest and cursors, and the generator. It holds no time of
-  conversion, so converting the same pages again gives the same file.
+  the conversation a branch was branched from and the last message they
+  share, the models and reasoning effort that replied, every captured page
+  with its SHA-256 digest and cursors, and the generator. It holds no time
+  of conversion, so converting the same pages again gives the same file.
 - `## User 1`, `## Assistant 1` and so on number each exchange. An HTML
   comment under each heading records the message's identifier, its creation
-  time in RFC 3339 UTC, and a reply's model and reasoning effort; another
-  holds each preamble the assistant posted before replying.
+  time in RFC 3339 UTC, a reply's model and reasoning effort, and its status
+  if it had not finished when captured; another holds each preamble the
+  assistant posted before replying. A reply without text, such as the
+  placeholder a turn leaves when a later reply takes over, is left out.
+- The response annotations the interface adds to a prompt, the passages of
+  its replies the user highlighted, as a `<response-annotations>` block of
+  JSON, become an `Annotation 1` heading and so on: a comment naming the
+  annotation, the message it quotes and the passage's offsets in it, the
+  passage as a block quote, then the user's note on it.
 - Web citations become numbered reference links, such as
   `([github.com][1])`, listed under `## References` at the end. File and
   memory citations are dropped. Tool calls, their output, thoughts and
@@ -75,12 +83,14 @@ holding its provenance and its citations itself:
 
 Only how the Markdown is written changes, never what it says. Prose is wrapped
 at 80 columns; a message's headings move below its `##` heading, without
-skipping a level or ending in punctuation; a paragraph of bold text alone
-becomes a heading; code without a language is marked `text`; tabs in prose
-become spaces; and adjacent block quotes are separated by an empty comment.
-Words are kept verbatim, so a cited title's em dash or a message's unbreakable
-long word may still fail the house lint; this repository's own transcripts are
-linted without those two rules.
+skipping a level or ending in punctuation; a paragraph of plain bold text
+alone becomes a heading; code without a language is marked `text`; tabs in
+prose become spaces; and adjacent block quotes are separated by an empty
+comment. Words are kept verbatim, so a cited title's em dash or a message's
+unbreakable long word may still fail the house lint; this repository's own
+transcripts are linted without those two rules. Numbers are kept too: a list
+that a message numbers from other than 1, such as a quoted `5.`, fails
+markdownlint's MD029.
 
 ### Text sources
 
@@ -89,7 +99,9 @@ A reply's text is held twice, and `--source` chooses which is read:
 - `parts`, the default, reads `content.parts`: the Markdown the model wrote,
   with the interface's components as JSX-like tags, such as
   `<Cite ref="turn0search1"/>`, `<CodeBlock language="mermaid">`,
-  `<WritingBlock>` and the `<escape>` around a code block.
+  `<WritingBlock>` and the `<escape>` around a code block. Later replies mark
+  a citation instead as a `genui` marker in the Unicode private use area,
+  holding JSON such as `{"citation":{"ref":"turn145462251view1"}}`.
 - `fallback` reads `metadata.model_dil_v2.fallbackMarkdown`, the Markdown the
   interface derives from it, with citations and links as markers in the
   Unicode private use area, documents as `:::writing` directives, and
