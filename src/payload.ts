@@ -54,6 +54,7 @@ export interface Message {
     metadata?: MessageMetadata | null;
     recipient?: string | null;
     channel?: string | null;
+    status?: string | null;
 }
 
 /** One captured response: a conversation, or a page of its messages. */

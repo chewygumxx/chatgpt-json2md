@@ -158,6 +158,7 @@ export function convert(
     options: Options = {},
 ): string {
     const source = options.source ?? "parts";
+    const other: TextSource = source === "parts" ? "fallback" : "parts";
     const warn = options.warn ?? (() => {});
     const generator = options.generator ?? GENERATOR;
     if (inputs.length === 0) {
@@ -197,30 +198,18 @@ export function convert(
     let preambles = 0;
 
     const convertReply = (message: Message): RootContent[] => {
-        const order: TextSource[] =
-            source === "parts" ? ["parts", "fallback"] : ["fallback", "parts"];
-        for (const candidate of order) {
-            const raw = sourceText(message, candidate);
-            if (raw === null) {
-                continue;
-            }
-            const scoped: Warn = (text) => warn(`${message.id}: ${text}`);
-            const markdown =
-                candidate === "parts"
-                    ? fromParts(raw, citations, scoped)
-                    : fromFallback(raw, citations, scoped);
-            return [
-                comment(
-                    provenance(
-                        message,
-                        candidate === source ? undefined : candidate,
-                    ),
-                ),
-                ...adaptMessage(markdown),
-            ];
-        }
-        warn(`${message.id}: no text to convert`);
-        return [comment(provenance(message))];
+        // A reply holds text in one source at least, or it is omitted.
+        const used = sourceText(message, source) === null ? other : source;
+        const raw = sourceText(message, used) ?? "";
+        const scoped: Warn = (text) => warn(`${message.id}: ${text}`);
+        const markdown =
+            used === "parts"
+                ? fromParts(raw, citations, scoped)
+                : fromFallback(raw, citations, scoped);
+        return [
+            comment(provenance(message, used === source ? undefined : used)),
+            ...adaptMessage(markdown),
+        ];
     };
 
     const renderExchange = ({ number, user, assistant }: Exchange): void => {

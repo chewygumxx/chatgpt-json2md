@@ -9,6 +9,7 @@
 //
 
 import type { Message, Page } from "./payload.ts";
+import { sourceText } from "./sources.ts";
 
 /** What a message is to the transcript. */
 export type Kind = "user" | "reply" | "preamble" | "omitted";
@@ -17,7 +18,8 @@ export type Kind = "user" | "reply" | "preamble" | "omitted";
  * Classifies a message as the ChatGPT interface shows it: the user's
  * prompts, the assistant's final replies, and the short preambles the
  * assistant posts before it replies. Tool calls and their output, thoughts,
- * reasoning summaries and hidden system context are omitted.
+ * reasoning summaries, hidden system context and replies without text are
+ * omitted.
  */
 export function kindOf(message: Message): Kind {
     const metadata = message.metadata ?? {};
@@ -37,6 +39,14 @@ export function kindOf(message: Message): Kind {
         message.author.role !== "assistant" ||
         type !== "text" ||
         (message.recipient ?? "all") !== "all"
+    ) {
+        return "omitted";
+    }
+    // The interface shows nothing for a reply without text, such as the
+    // placeholder of a turn still in progress when a later reply took over.
+    if (
+        sourceText(message, "parts") === null &&
+        sourceText(message, "fallback") === null
     ) {
         return "omitted";
     }

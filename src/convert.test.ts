@@ -107,6 +107,18 @@ describe("kindOf", () => {
             ),
         ).toBe("omitted");
     });
+
+    test("omits a reply without text, as a turn's placeholder", () => {
+        expect(
+            kindOf(
+                message("e", "assistant", {
+                    channel: "final",
+                    status: "in_progress",
+                    content: { content_type: "text", parts: [""] },
+                }),
+            ),
+        ).toBe("omitted");
+    });
 });
 
 describe("mergeMessages", () => {
