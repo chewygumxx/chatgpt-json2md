@@ -131,6 +131,13 @@ describe("wrap", () => {
         }
     });
 
+    test("never breaks at a run of spaces", () => {
+        const text = `${"x".repeat(70)} from  orchestration to stewardship\n`;
+        for (const line of wrap(text).split("\n")) {
+            expect(line).not.toMatch(/^ | $/);
+        }
+    });
+
     test("leaves headings, tables, code and long words alone", () => {
         const long = "y".repeat(90);
         const text = `# ${"a ".repeat(50)}\n\n| ${"b ".repeat(50)} |\n| - |\n\n\`\`\`\n${"c ".repeat(50)}\n\`\`\`\n\n${long}\n`;

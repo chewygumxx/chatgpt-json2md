@@ -49,6 +49,7 @@ function breakLine(prefix: string, indent: string, content: string): string[] {
             length(candidate) + width <= WIDTH ||
             line === "" ||
             word === "" ||
+            line.endsWith(" ") ||
             line.endsWith("\\") ||
             opensBlock(word)
         ) {
