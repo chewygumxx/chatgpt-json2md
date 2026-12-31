@@ -105,6 +105,36 @@ describe("fromParts", () => {
         );
     });
 
+    test("turns genui citation markers into citations", () => {
+        const text =
+            'It is documented. \u{E200}genui\u{E202}{"citation":{"ref":' +
+            '"turn1search0"}}\u{E201}\nBoth agree \u{E200}genui\u{E202}' +
+            '{"citation":{"refs":["turn1search0","turn1view2"]}}\u{E201}';
+        expect(fromParts(text, citations(), ignore)).toBe(
+            "It is documented ([example.com](json2md-cite:1)).\n" +
+                "Both agree ([example.com](json2md-cite:1), " +
+                "[other.org](json2md-cite:2))",
+        );
+    });
+
+    test("warns of a genui marker that is no citation and drops it", () => {
+        const warnings: string[] = [];
+        const text = 'A \u{E200}genui\u{E202}{"widget":{}}\u{E201}here';
+        expect(fromParts(text, citations(), (w) => warnings.push(w))).toBe(
+            "A here",
+        );
+        expect(warnings).toEqual([
+            'unknown genui marker {"widget":{}} dropped',
+        ]);
+    });
+
+    test("leaves markers and tags in fenced code alone", () => {
+        const text =
+            '```\n\u{E200}genui\u{E202}{"citation":{"ref":"turn1search0"}}' +
+            "\u{E201}\n```";
+        expect(fromParts(text, citations(), ignore)).toBe(text);
+    });
+
     test("leaves tags in code alone", () => {
         const text =
             '`<Cite ref="turn1search0"/>`\n```\n<Cite ref="turn1search0"/>\n```';
