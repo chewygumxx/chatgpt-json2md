@@ -219,6 +219,20 @@ describe("convert", () => {
         });
     }
 
+    test("records a message that had not finished when captured", () => {
+        const page = {
+            messages: [
+                message("u", "user"),
+                message("a", "assistant", { status: "in_progress" }),
+            ],
+        };
+        const markdown = convert([
+            { name: "p.json", data: JSON.stringify(page) },
+        ]);
+        expect(markdown).toContain("message: a\nstatus: in_progress\n-->");
+        expect(markdown).not.toContain("message: u\nstatus:");
+    });
+
     test("pages that overlap make one conversation", () => {
         const name = (page: string) => join(TRANSCRIPTS, page);
         const read = (page: string): Input => ({

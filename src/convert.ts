@@ -142,6 +142,9 @@ function provenance(message: Message, source?: TextSource): string[] {
             lines.push(`thinking_effort: ${thinking_effort}`);
         }
     }
+    if (message.status && message.status !== "finished_successfully") {
+        lines.push(`status: ${message.status}`);
+    }
     if (source !== undefined) {
         lines.push(`text_source: ${source}`);
     }
