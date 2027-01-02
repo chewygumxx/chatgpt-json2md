@@ -90,7 +90,7 @@ A reply's text is held twice, and `--source` chooses which is read:
   Unicode private use area, documents as `:::writing` directives, and
   punctuation escaped.
 
-Converted from the samples in [`transcripts/`](transcripts), both give the
+Converted from the samples in [`transcripts/`](./transcripts), both give the
 same messages, links and citations, as the tests check. `fallback` loses
 two things `parts` keeps: the alignment of table columns, and every code block
 wrapped in `<escape>`, which it escapes into a paragraph of literal backticks
