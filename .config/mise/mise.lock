@@ -81,6 +81,29 @@ url = "https://github.com/editorconfig-checker/editorconfig-checker/releases/dow
 url_api = "https://api.github.com/repos/editorconfig-checker/editorconfig-checker/releases/assets/574675773"
 provenance = "github-attestations"
 
+[[tools."github:ewhauser/shuck"]]
+version = "0.2.3"
+backend = "github:ewhauser/shuck"
+specifiers = ["0.2.3"]
+
+[tools."github:ewhauser/shuck"."platforms.linux-arm64"]
+checksum = "sha256:7fe7274a8c819cb229660be2e946a8afdd61649eecf494e8b878d4f99580f817"
+url = "https://github.com/ewhauser/shuck/releases/download/v0.2.3/shuck-cli-aarch64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/ewhauser/shuck/releases/assets/579618066"
+provenance = "github-attestations"
+
+[tools."github:ewhauser/shuck"."platforms.linux-x64"]
+checksum = "sha256:a6a0e7e8ba21b4039cf6fcd7d463832480264b73125061e5ab60381c387d59e3"
+url = "https://github.com/ewhauser/shuck/releases/download/v0.2.3/shuck-cli-x86_64-unknown-linux-gnu.tar.xz"
+url_api = "https://api.github.com/repos/ewhauser/shuck/releases/assets/579618121"
+provenance = "github-attestations"
+
+[tools."github:ewhauser/shuck"."platforms.macos-arm64"]
+checksum = "sha256:51e51dff5660e45c7872c9f0025e2ec74af75984ce99c83f883ec05d0fc3f528"
+url = "https://github.com/ewhauser/shuck/releases/download/v0.2.3/shuck-cli-aarch64-apple-darwin.tar.xz"
+url_api = "https://api.github.com/repos/ewhauser/shuck/releases/assets/579618070"
+provenance = "github-attestations"
+
 [[tools.hk]]
 version = "2.14.0"
 backend = "packslip:github.com/jdx/hk"
@@ -103,6 +126,29 @@ checksum = "sha256:82a6ceb4a69bcf9667502f5bdf487a7d1a3aa5078197e981cf0538086d90b
 url = "https://github.com/jdx/hk/releases/download/v2.14.0/hk-aarch64-apple-darwin.tar.gz"
 signer = "sigstore-oidc:https://github.com/jdx/hk/.github/workflows/release.yml"
 repository_ids = { repository = "922514152" }
+
+[[tools.jactionlint]]
+version = "2.7.1"
+backend = "packslip:github.com/jdx/jactionlint"
+specifiers = ["2.7.1"]
+
+[tools.jactionlint."platforms.linux-arm64"]
+checksum = "sha256:a299fff0ccb1aafe4b34ad28912ba0325a45f712ead9cff7ed1a833f3ba78f74"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_linux_arm64.tar.gz"
+signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
+repository_ids = { repository = "1404951382" }
+
+[tools.jactionlint."platforms.linux-x64"]
+checksum = "sha256:4aea8bb6a67b0a08820d6990a9abcede410ceff0b357d51ae6c854840a53fdbb"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_linux_amd64.tar.gz"
+signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
+repository_ids = { repository = "1404951382" }
+
+[tools.jactionlint."platforms.macos-arm64"]
+checksum = "sha256:963e891df3b04f4144ce1add18fcb3e7d54d2b56c9d8f2f4546eaadd29960bd7"
+url = "https://github.com/jdx/jactionlint/releases/download/v2.7.1/jactionlint_2.7.1_darwin_arm64.tar.gz"
+signer = "sigstore-oidc:https://github.com/jdx/jactionlint/.github/workflows/release.yaml"
+repository_ids = { repository = "1404951382" }
 
 [[tools.node]]
 version = "24.24.0"

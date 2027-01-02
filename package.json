@@ -59,6 +59,7 @@
         "@chewygumxx/cspell-config": "^1.0.3",
         "@chewygumxx/editorconfig-checker-config": "^1.0.1",
         "@chewygumxx/hk-config": "0.9.6",
+        "@chewygumxx/jactionlint-config": "0.3.3",
         "@chewygumxx/markdownlint-cli2-config": "^1.1.0",
         "@chewygumxx/mise-tasks-config": "0.7.1",
         "@chewygumxx/prettier-config": "^1.0.1",
