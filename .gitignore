@@ -25,3 +25,6 @@ node_modules/
 
 # The build, which prepack makes afresh
 /dist/
+
+# The source of dependencies, restored from the vendor lock for agents
+/vendor/
