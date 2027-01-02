@@ -38,7 +38,7 @@ concurrency:
 
 jobs:
     standard:
-        uses: chewygumxx/.github/.github/workflows/standard.yaml@v1
+        uses: chewygumxx/.github/.github/workflows/standard.yaml@5904fd76d26a6241cf399e166b849cb909764882 # v1.3.2
         with:
             metadata-sync: ${{ vars.METADATA_APP_CLIENT_ID != '' }}
             metadata-client-id: ${{ vars.METADATA_APP_CLIENT_ID }}
@@ -57,6 +57,6 @@ jobs:
         if: ${{ !cancelled() }}
         permissions:
             contents: read
-        uses: chewygumxx/.github/.github/workflows/lint.yaml@v1
+        uses: chewygumxx/.github/.github/workflows/lint.yaml@5904fd76d26a6241cf399e166b849cb909764882 # v1.3.2
         with:
             ref: ${{ needs.standard.outputs.sha }}
