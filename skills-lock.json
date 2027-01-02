@@ -1,67 +1,120 @@
 {
   "skills": {
     "adding-spelling-words": {
-      "computedHash": "17c565ba1331dddfb27bab2071e3f34a20df3b0d9011654a38c30e1eb6d75762",
+      "computedHash": "bbcf906d4ffab72b31adca4dc1c1934df3bea066a4aa00264eecd9607de6ae60",
       "skillPath": "skills/adding-spelling-words/SKILL.md",
       "source": "@chewygumxx/cspell-config",
       "sourceType": "node_modules",
-      "version": "1.2.4"
+      "version": "1.4.0",
+      "via": "@chewygumxx/validate-config"
+    },
+    "authoring-agent-skills": {
+      "computedHash": "6daf0593052d8b1b5caac75fc904f393d4ee51cbdc569f4902a8dfee92084b1c",
+      "skillPath": "skills/authoring-agent-skills/SKILL.md",
+      "source": "@chewygumxx/agentic-library",
+      "sourceType": "node_modules",
+      "version": "0.4.1"
     },
     "composing-github-workflows": {
-      "computedHash": "3692919ef145316752e423f4b07b8c13991870eff37c60e9e8655d4ccda6cd20",
+      "computedHash": "a694ac552aeaf2f79faa5c5c7bcf459c7134069c4a092230080ae14f7b7d6b4d",
       "skillPath": "skills/composing-github-workflows/SKILL.md",
       "source": "@chewygumxx/jactionlint-config",
       "sourceType": "node_modules",
-      "version": "0.3.3"
+      "version": "0.5.0",
+      "via": "@chewygumxx/validate-config"
     },
     "configuring-mise-tasks": {
-      "computedHash": "ca0eedb55afbf0c9131525095cdda439f665b9a86b88afa1bb472f451781790d",
+      "computedHash": "0669540527c03aa9d310683f2ee96cfac8f5ad23f94e53001a1b029de9cf58b1",
       "skillPath": "skills/configuring-mise-tasks/SKILL.md",
       "source": "@chewygumxx/mise-tasks-config",
       "sourceType": "node_modules",
-      "version": "0.7.1"
-    },
-    "creating-bun-repositories": {
-      "computedHash": "710aec3de1b188abec5aa8168d18dfc9279f8029052fa5e02f151d9691d82e13",
-      "skillPath": "SKILL.md",
-      "source": "@chewygumxx/skill-creating-bun-repositories",
-      "sourceType": "node_modules",
-      "version": "0.0.2"
+      "version": "0.9.0",
+      "via": "@chewygumxx/build-config"
     },
     "extending-hk-config": {
-      "computedHash": "235acada4668622c51060dcfc2a7ddfe763508e5462f600a860606480bb2b862",
+      "computedHash": "8219761af1a24069ecc8abdb024f759854969ace9e3c96d879179da16133e743",
       "skillPath": "skills/extending-hk-config/SKILL.md",
       "source": "@chewygumxx/hk-config",
       "sourceType": "node_modules",
-      "version": "0.9.6"
+      "version": "0.13.0",
+      "via": "@chewygumxx/validate-config"
+    },
+    "maintaining-bun-repositories": {
+      "computedHash": "512de892d2b537fd2f92c4735802230671411a81244de5429c738f89570d51cf",
+      "skillPath": "skills/maintaining-bun-repositories/SKILL.md",
+      "source": "@chewygumxx/common-config",
+      "sourceType": "node_modules",
+      "version": "0.5.4"
+    },
+    "managing-git-worktrees": {
+      "computedHash": "36cf16fc2d7bd67172c674285c86a76f47cd1f1f3402d629703734b5d50ff3c6",
+      "skillPath": "skills/managing-git-worktrees/SKILL.md",
+      "source": "@chewygumxx/build-config",
+      "sourceType": "node_modules",
+      "version": "0.5.2"
+    },
+    "managing-worktrunk-worktrees": {
+      "computedHash": "dfd93d89c409d8e597ce125f8cf87ee38e39afa44d256dbc932c7c9a46530224",
+      "skillPath": "skills/managing-worktrunk-worktrees/SKILL.md",
+      "source": "@chewygumxx/worktrunk-config",
+      "sourceType": "node_modules",
+      "version": "0.5.0",
+      "via": "@chewygumxx/build-config"
     },
     "mapping-tests": {
-      "computedHash": "5cea6ca3b74366d6b5fd794bd02bb99b98aed1e88d941cf1a2cd3f2ca137083f",
+      "computedHash": "989554941df1ab57f047fb27b6aedc376b46dc592da0417d2f1249af314bc83e",
       "skillPath": "skills/mapping-tests/SKILL.md",
       "source": "@chewygumxx/mise-tasks-config",
       "sourceType": "node_modules",
-      "version": "0.7.1"
+      "version": "0.9.0",
+      "via": "@chewygumxx/build-config"
+    },
+    "overlaying-shared-configs": {
+      "computedHash": "81cc4317235b3bce25348fa1e9b8f5d93527065902519d70d23d2abc4b097b14",
+      "skillPath": "skills/overlaying-shared-configs/SKILL.md",
+      "source": "@chewygumxx/compose-config",
+      "sourceType": "node_modules",
+      "version": "0.4.1",
+      "via": "@chewygumxx/build-config"
+    },
+    "publishing-to-npm": {
+      "computedHash": "31ff5bdeead630228cc15401118a940b327d4574ffb8b0c6b06ec6b280bc7a9e",
+      "skillPath": "skills/publishing-to-npm/SKILL.md",
+      "source": "@chewygumxx/common-config",
+      "sourceType": "node_modules",
+      "version": "0.5.4"
     },
     "using-shared-mise-tasks": {
-      "computedHash": "cf55235f7f481131011304a5a7be9191f05d72b9c6ca61f1a7653b8c35870e47",
+      "computedHash": "c31a88b35c4160de903dc2c345ae743f0e180d3c4390de5c2ae01d85efb029f9",
       "skillPath": "skills/using-shared-mise-tasks/SKILL.md",
       "source": "@chewygumxx/mise-tasks-config",
       "sourceType": "node_modules",
-      "version": "0.7.1"
+      "version": "0.9.0",
+      "via": "@chewygumxx/build-config"
+    },
+    "vendoring-dependency-sources": {
+      "computedHash": "b50a7e27fc5bd13a79e4a9bda11c3c2fb212859aa7a5490f7a66f27b3f84523d",
+      "skillPath": "skills/vendoring-dependency-sources/SKILL.md",
+      "source": "@chewygumxx/vendor-source",
+      "sourceType": "node_modules",
+      "version": "0.2.0",
+      "via": "@chewygumxx/build-config"
     },
     "writing-conventional-commits": {
-      "computedHash": "9c8b48dd924c13230ca379d3f15353e744d243d2b22ae9568f8dfe133a9001c7",
+      "computedHash": "032ca203f9c172f5c72c91c63c26ea703bc3733601d164347f42ff49f04f372e",
       "skillPath": "skills/writing-conventional-commits/SKILL.md",
       "source": "@chewygumxx/commitlint-config",
       "sourceType": "node_modules",
-      "version": "1.4.1"
+      "version": "1.5.2",
+      "via": "@chewygumxx/build-config"
     },
     "writing-usage-specs": {
-      "computedHash": "f17ecc0c15236b3cc0bce2083fdcd4baaba96f7ed5e01e9bd39f674d3af3a77f",
+      "computedHash": "0bae2af3a838650ff0f1f9c98b541a3f621e51476a3240dad736b1cda621f89b",
       "skillPath": "skills/writing-usage-specs/SKILL.md",
       "source": "@chewygumxx/mise-tasks-config",
       "sourceType": "node_modules",
-      "version": "0.7.1"
+      "version": "0.9.0",
+      "via": "@chewygumxx/build-config"
     }
   },
   "version": 2
