@@ -13,6 +13,8 @@
 #
 extends = [ "./node_modules/@chewygumxx/tombi-config/tombi.toml" ]
 
-# mise lock writes these, beside its lock.
+# mise lock writes its pipx tools' sidecars here, beside the lock, and
+# records their digests. `extends` brings none of the package's [files], so
+# this names them, as @chewygumxx/hk-config's tombi_config step checks.
 [files]
-exclude = [ ".config/mise/locks/**" ]
+exclude = [ "**/.config/mise/locks/**", "**/.mise/locks/**" ]
