@@ -1,10 +1,5 @@
 ---
-ctime: 2026-12-12T01:14:51Z
-mtime: 2026-12-12T05:47:19Z
 title: Reconstruct Migration Requirements
-tags:
-  - chatgpt
-  - transcript
 provenance:
   provider: openai
   product: chatgpt

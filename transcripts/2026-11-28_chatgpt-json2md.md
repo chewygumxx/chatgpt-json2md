@@ -1,10 +1,5 @@
 ---
-ctime: 2026-11-28T00:42:49Z
-mtime: 2026-11-28T17:14:46Z
 title: Verify model inference
-tags:
-  - chatgpt
-  - transcript
 provenance:
   provider: openai
   product: chatgpt

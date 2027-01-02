@@ -325,10 +325,7 @@ export function convert(
         pages.some((page) => page.page_info?.has_next_page === false);
 
     const frontMatter = compact({
-        ctime: timestamp(created),
-        mtime: timestamp(updated),
         title,
-        tags: ["chatgpt", "transcript"],
         provenance: {
             provider: "openai",
             product: "chatgpt",
