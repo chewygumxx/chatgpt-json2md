@@ -12,7 +12,8 @@
 min_version = "2026.11.6"
 
 [settings]
-experimental = true  # Remote tasks eg. act
+lockfile_platforms = [ "linux-x64", "linux-arm64", "macos-arm64" ]
+experimental       = true                                           # Remote tasks eg. act
 
 [tools]
 # Runtimes
@@ -44,3 +45,7 @@ includes = [
     ".config/mise/tasks.toml",
     ".config/mise/tasks/*.task.toml",
 ]
+
+[tool_config]
+# Installs take each tool's version, URL and checksum from mise.lock.
+locked = true
